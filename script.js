@@ -57,7 +57,9 @@
     if (burger) {
       burger.classList.remove("is-open");
       burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Open menu");
     }
+    document.body.classList.remove("menu-open");
     document.body.style.overflow = "";
   }
   if (burger && navLinks) {
@@ -65,11 +67,22 @@
       var open = navLinks.classList.toggle("is-open");
       burger.classList.toggle("is-open", open);
       burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
     });
     navLinks.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", closeMenu);
     });
+  }
+
+  /* ---------- reset the mobile menu when leaving the mobile breakpoint ---------- */
+  var mobileMq = window.matchMedia("(max-width: 720px)");
+  function onBreakpointChange(e) { if (!e.matches) closeMenu(); }
+  if (typeof mobileMq.addEventListener === "function") {
+    mobileMq.addEventListener("change", onBreakpointChange);
+  } else if (typeof mobileMq.addListener === "function") {
+    mobileMq.addListener(onBreakpointChange); // older Safari
   }
 
   /* ---------- custom cursor (fine pointers only) ---------- */
@@ -122,6 +135,51 @@
   /* ---------- marquee: duplicate track for a seamless loop ---------- */
   var track = document.getElementById("marqueeTrack");
   if (track) track.innerHTML += track.innerHTML;
+
+  /* ---------- reviews marquee: duplicate tracks for a seamless loop ---------- */
+  document.querySelectorAll(".reviews-track").forEach(function (t) {
+    t.innerHTML += t.innerHTML;
+  });
+
+  /* ---------- reduced motion preference ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- stagger grid children as they reveal ---------- */
+  function staggerGrids() {
+    document.querySelectorAll(".cards > *, .gallery__grid > *").forEach(function (el) {
+      if (!el.hasAttribute("data-rise")) return;
+      var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.transitionDelay = (idx % 4) * 90 + "ms";
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", staggerGrids);
+  } else {
+    staggerGrids();
+  }
+
+  /* ---------- scroll parallax drift on about + gallery photos ---------- */
+  var driftImgs = Array.prototype.slice.call(
+    document.querySelectorAll(".about__media img, .gallery__grid .slot img"));
+  var driftTicking = false;
+  function updateDrift() {
+    driftTicking = false;
+    var vh = window.innerHeight;
+    driftImgs.forEach(function (img) {
+      var rect = img.getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > vh + 80) return;
+      var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      img.style.transform = "scale(1.14) translateY(" + (progress * -14) + "px)";
+    });
+  }
+  function requestDrift() {
+    if (!driftTicking) { driftTicking = true; requestAnimationFrame(updateDrift); }
+  }
+  if (!reduceMotion && driftImgs.length) {
+    window.addEventListener("scroll", requestDrift, { passive: true });
+    window.addEventListener("resize", requestDrift);
+    updateDrift();
+  }
 
   /* ---------- scroll reveal ---------- */
   var revealIO = new IntersectionObserver(function (entries) {

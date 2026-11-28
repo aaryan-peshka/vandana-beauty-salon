@@ -22,8 +22,8 @@
   --ease:cubic-bezier(.22,.8,.28,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;font-weight:300;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;font-weight:300;overflow-x:hidden;overflow-x:clip}
 ::selection{background:var(--gold);color:#fff}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -97,12 +97,12 @@ p{color:var(--ink-soft)}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:var(--ink)}
 .hero__bg{position:absolute;inset:-6% 0;z-index:0}
-.hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,11,.45),var(--veil) 55%,rgba(20,16,11,.78));z-index:1}
+.hero__veil{position:absolute;inset:0;background:linear-gradient(to top, rgba(12,9,7,.58) 0%, rgba(12,9,7,.18) 42%, rgba(12,9,7,.04) 100%);z-index:1}
 .hero__content{position:relative;z-index:2;padding:130px 24px 90px;max-width:860px}
 .hero__eyebrow{letter-spacing:.4em;font-size:.72rem;color:var(--gold-soft);margin-bottom:22px}
-.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,8vw,5.6rem);line-height:1.05}
+.hero__title{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,8vw,5.6rem);line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero__title em{font-style:italic;color:var(--gold-soft)}
-.hero__sub{margin:24px auto 30px;max-width:520px;color:rgba(255,255,255,.85);font-size:1.06rem}
+.hero__sub{margin:24px auto 30px;max-width:520px;color:rgba(255,255,255,.85);font-size:1.06rem;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .hero__status{margin-bottom:34px}
 .status-pill{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,16,11,.35);font-size:.82rem;letter-spacing:.08em}
 .status-pill__dot{width:9px;height:9px;border-radius:50%;background:#ccc;animation:pulse 1.8s infinite}
@@ -122,6 +122,7 @@ p{color:var(--ink-soft)}
 
 /* ---------- about ---------- */
 .about__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.about__media{overflow:hidden;border-radius:var(--radius)}
 .about__text p{margin-bottom:18px;font-size:1.02rem}
 .counters{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
 .counter{display:block}
@@ -157,7 +158,14 @@ p{color:var(--ink-soft)}
 /* ---------- reviews ---------- */
 .reviews{background:var(--ink);color:var(--cream)}
 .reviews .h2{color:var(--cream)}
-.reviews__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:14px}
+.reviews__rating{text-align:center;color:var(--gold-soft);letter-spacing:.14em;font-size:.9rem;text-transform:uppercase;margin:2px 0 30px}
+.reviews-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reviews-marquee + .reviews-marquee{margin-top:20px}
+.reviews-track{display:flex;gap:20px;width:max-content;animation:revScroll 42s linear infinite}
+.reviews-track.reverse{animation-direction:reverse}
+.reviews-marquee:hover .reviews-track{animation-play-state:paused}
+.reviews-track .review{flex:0 0 340px;max-width:85vw}
+@keyframes revScroll{to{transform:translateX(-50%)}}
 .review{border:1px solid rgba(250,247,241,.16);border-radius:var(--radius);padding:30px;background:rgba(250,247,241,.04)}
 .review__stars{color:var(--gold-soft);letter-spacing:.3em;margin-bottom:14px}
 .review blockquote{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.55;color:rgba(250,247,241,.92)}
@@ -192,7 +200,9 @@ p{color:var(--ink-soft)}
 .lightbox__close{position:absolute;top:18px;right:26px;font-size:2.4rem;color:var(--cream);line-height:1;padding:8px}
 
 /* ---------- scroll reveal ---------- */
-[data-rise]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rise]{opacity:0;transform:translateY(52px) scale(.985);transition:opacity .9s ease,transform .95s cubic-bezier(.22,.61,.36,1)}
+[data-rise="left"]{transform:translateX(-56px)}
+[data-rise="right"]{transform:translateX(56px)}
 [data-rise].is-in{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
@@ -212,12 +222,91 @@ p{color:var(--ink-soft)}
   .nav__burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .cards{grid-template-columns:1fr}
   .gallery__grid{grid-template-columns:repeat(2,1fr)}
-  .reviews__grid{grid-template-columns:1fr}
   .counters{gap:28px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee__track{animation:none}
+  .reviews-track{animation:none}
   [data-rise]{opacity:1;transform:none;transition:none}
   .status-pill__dot{animation:none}
 }
+
+
+/* ============================================================
+   RESPONSIVE + HAMBURGER FIXES (mobile hardening pass)
+   ============================================================ */
+/* anchor targets clear the fixed nav */
+section[id]{scroll-margin-top:84px}
+
+/* lightbox: media capped, close button easily tappable */
+.slot--lightbox{width:min(92vw,640px);max-height:80vh}
+.lightbox__stage{max-width:92vw}
+.lightbox__close{width:48px;height:48px;display:flex;align-items:center;justify-content:center;top:10px;right:10px}
+
+@media (max-width:720px){
+  /* --- hamburger: bulletproof full-screen overlay menu ---
+     Panel sits below the nav inner (brand + burger stay visible
+     and tappable above it); burger is positioned so its z-index
+     actually applies (previously it did not -> panel covered it). */
+  .nav__inner{position:relative;z-index:130}
+  .nav__brand{position:relative;z-index:140}
+  .nav__links{
+    position:fixed;inset:0;z-index:120;
+    padding:104px 28px 36px;
+    justify-content:flex-start;align-items:stretch;
+    gap:6px;overflow-y:auto;overscroll-behavior:contain;
+    background:var(--ink);
+    visibility:hidden;transform:translateY(-102%);
+    transition:transform .55s var(--ease),visibility 0s linear .55s;
+  }
+  .nav__links.is-open{visibility:visible;transform:none;transition:transform .55s var(--ease),visibility 0s}
+  .nav__links a{display:flex;align-items:center;min-height:52px;padding:10px 6px;font-size:1.02rem}
+  .nav__cta{justify-content:center;margin-top:14px}
+  .nav__burger{position:relative;z-index:140;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  body.menu-open .nav,body.menu-open .nav.is-scrolled{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.menu-open .nav__brand,body.menu-open .nav.is-scrolled .nav__brand{color:#fff}
+  body.menu-open .nav__progress{opacity:0}
+
+  /* --- hero: clears fixed nav, no overlaps at 360px --- */
+  .hero__content{padding:118px 20px 84px}
+  .hero__title{font-size:clamp(2.45rem,10.5vw,5.6rem);overflow-wrap:break-word}
+  .hero__eyebrow{letter-spacing:.22em;font-size:.64rem;line-height:2}
+  .hero__sub{font-size:1rem}
+  .status-pill{max-width:100%;flex-wrap:wrap;justify-content:center;text-align:center}
+  .hero__actions .btn{flex:1 1 150px;text-align:center}
+  .hero__scroll{display:none}
+
+  /* --- type + long names --- */
+  .h2{font-size:clamp(1.75rem,7.4vw,3.2rem)}
+  .eyebrow{letter-spacing:.24em}
+  .preloader__name{font-size:.66rem;letter-spacing:.22em;padding:0 24px;line-height:2}
+  .footer__brand{font-size:1.12rem;letter-spacing:.16em;line-height:1.5;overflow-wrap:break-word}
+
+  /* --- counters: 2x2 wrap --- */
+  .counters{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
+  .counter__num{font-size:2.1rem}
+
+  /* --- pricing: full-width-friendly tabs, uncrushed rows --- */
+  .tabs{flex-wrap:wrap}
+  .tabs__btn{flex:1 1 140px;min-height:48px;padding:12px 10px;line-height:1.35;text-align:center}
+  .price-row{font-size:.95rem;gap:10px}
+  .price-row span{min-width:0}
+  .price-row strong{white-space:nowrap}
+
+  /* --- hours / contact / footer --- */
+  .hours{padding:24px 20px}
+  .hours__table{font-size:.88rem}
+  .hours__table td:last-child{white-space:nowrap}
+  .contact__actions .btn{flex:1 1 150px;text-align:center}
+  .footer__links{gap:18px}
+}
+
+@media (max-width:400px){
+  .nav__brand-text{letter-spacing:.16em;font-size:.74rem}
+}
+
+/* ===== LOGO WIRING ===== */
+.nav__brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);flex:0 0 auto;background:#fff}
+.preloader__logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto}
+.footer__logo{width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:-12px;margin-right:10px;border:1px solid var(--gold);background:#fff}
