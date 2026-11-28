@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vandana Beauty Salon — Ladies Salon in Vasant Vihar, New Delhi</title>
+<meta name="description" content="Vandana Beauty Salon — an elegant ladies salon in Vasant Enclave, Vasant Vihar, New Delhi. Premium hair, skin and bridal services. Rated 4.9 on Google by 314 customers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>V</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">V</div>
+    <div class="preloader__name">Vandana Beauty Salon</div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+    <div class="preloader__count" id="preloaderCount">0%</div>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR (desktop only) ============ -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__progress"><span id="navProgress"></span></div>
+  <div class="nav__inner">
+    <a class="nav__brand" href="#home">
+      <!-- LOGO SLOT: replace this text mark with the business logo image if one exists.
+           Polish the original logo only — never redesign it. -->
+      <span class="nav__brand-mark">V</span>
+      <span class="nav__brand-text">Vandana</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Price Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="nav__cta">Book Now</a>
+    </nav>
+    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="content">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <img class="hero__bg" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3EKdtKEV3y1z_aaFwCzFvZrMP-5wCr4IcI37I6aLHoesXJANs8hsddUU-Vnlr5CtUu9qY5q-BKF35GktBsT-oEzw8ItfQk5MAn5qrfb8VdDA06jvXFgBdATwnnmmw3axrqfnsaSERCZna=w1200" alt="Client in traditional attire at Vandana Beauty Salon, Vasant Vihar" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div class="hero__veil"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-rise>LADIES SALON &nbsp;·&nbsp; VASANT VIHAR</p>
+      <h1 class="hero__title" data-rise>Vasant Vihar's<br><em>Beauty Sanctuary</em></h1>
+      <p class="hero__sub" data-rise>An elegant ladies salon in Vasant Enclave — premium hair, skin &amp; bridal care, rated 4.9 ★ on Google by 314 customers.</p>
+      <div class="hero__status" data-rise>
+        <span class="status-pill" id="statusPill">
+          <span class="status-pill__dot" id="statusDot"></span>
+          <span id="statusText">Checking hours…</span>
+        </span>
+      </div>
+      <div class="hero__actions" data-rise>
+        <a class="btn btn--gold" href="tel:+919213970699">Call to Book</a>
+        <a class="btn btn--ghost" href="https://wa.me/919213970699?text=Hi%20Vandana%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#about" aria-label="Scroll down">Scroll<span></span></a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack">
+      <span>Hair Spa</span><i>✦</i><span>Bridal Makeup</span><i>✦</i><span>Balayage</span><i>✦</i>
+      <span>Signature Facials</span><i>✦</i><span>Manicure &amp; Pedicure</span><i>✦</i><span>Mehndi Art</span><i>✦</i>
+      <span>Keratin</span><i>✦</i><span>Party Makeup</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__media" data-rise>
+        <!-- IMAGE SLOT: about photo (team at work / interior detail) -->
+        <img class="slot slot--tall" src="https://lh3.googleusercontent.com/grass-cs/AABkmLfsTWTB6b0L4jOCwgTldbLO5VgwDiATpVp27ZalTMvdZ5riMIcg25EVutiwm4SbjYlaQQQYJJh_tm_zWpww8b79a5PeGYv0Jqg5MLta71LNO4zRDdrRxYFqKgPXUT6kDQS6FmHkPdvcHkCb=w1200" alt="Welcome at Vandana Beauty Salon, Vasant Vihar" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div class="about__text">
+        <p class="eyebrow" data-rise>OUR STORY</p>
+        <h2 class="h2" data-rise>A sanctuary of calm,<br><em>in the heart of the city</em></h2>
+        <p data-rise>Vandana Beauty Salon, in Vasant Enclave, Vasant Vihar, is a calm, elegant space for ladies' hair, skin and bridal beauty. We began with a simple belief — great styling is equal parts skill, honesty and atmosphere. Step in for a consultation, stay for the experience: trained stylists, premium products and service that never feels rushed.</p>
+        <p data-rise>From precision cuts and colour to signature facials and complete bridal mornings, every appointment is personal, unhurried and tailored to you — which is why our guests rate us 4.9 ★ across 314 Google reviews.</p>
+        <div class="counters" data-rise>
+          <div class="counter"><span class="counter__num" data-count="10">0</span><span class="counter__plus">+</span><label>Years of Craft</label></div>
+          <div class="counter"><span class="counter__num" data-count="314">0</span><span class="counter__plus">+</span><label>Google Reviews</label></div>
+          <div class="counter"><span class="counter__num" data-count="4.9" data-decimal="1">0</span><span class="counter__plus">★</span><label>Google Rating</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section services" id="services">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center" data-rise>WHAT WE DO</p>
+      <h2 class="h2 h2--center" data-rise>Signature <em>Services</em></h2>
+      <div class="cards">
+        <!-- Repeat this card pattern per service. Image slot per card. -->
+        <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrgTbBctxhBP5_CXSbYCXKqc4cu0VckTI0-rAO7NgI52a6Zm1SJsEM8hj6avQsfTj9N5INQY_8mnDa_Rks0jw_HfkhvOfV3-dq3N9xEevKu_9wHTYodCf1hZGqkUb53I2v0Hgbz4kwQHoR=w800" alt="Traditional hairstyle, back view" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Haircut &amp; Styling</h3><p>Precision cuts and finishes tailored to your face, texture and lifestyle.</p><span class="card__price">from ₹599</span></div>
+        </article>
+        <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3EKdtKEV3y1z_aaFwCzFvZrMP-5wCr4IcI37I6aLHoesXJANs8hsddUU-Vnlr5CtUu9qY5q-BKF35GktBsT-oEzw8ItfQk5MAn5qrfb8VdDA06jvXFgBdATwnnmmw3axrqfnsaSERCZna=w800" alt="Party makeup and styling" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Colour &amp; Balayage</h3><p>Global colour, highlights and seamless balayage with bond-care protection.</p><span class="card__price">from ₹2,999</span></div>
+        </article>
+        <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q5p4Y9Sn_C25JRn52lG884AQxwiajN6HG9ggMScb9OGgBkjXSRzPJBvoQamscwZ3J5_aToSl4xViuqLkxr8zunwKevKXHlSYBsWJJa5TfyNhG6JOjfTbjAQMJNaOSwu_pWQ1AXvyliaixd=w800" alt="Client in festive makeup and attire" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Facials &amp; Skin</h3><p>Glow, hydra and anti-ageing rituals matched to your skin by our experts.</p><span class="card__price">from ₹1,199</span></div>
+        </article>
+        <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QJOrYntG8bGaY2kbl_Z1On8njVMz1435AuvTVww15Mh09sixOnPNqRRhTZJDULQquHNiQxTMbB5eOqhuRqE1-EPeNMMp3XQTberCEbOh_NNt_vIOwGn1b5s3cs-lViFujZaXcaHt1WWLEj=w800" alt="Bride in red lehenga with full bridal makeup" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Bridal Studio</h3><p>Complete bridal makeup, hair and draping — trials included, calm guaranteed.</p><span class="card__price">from ₹11,999</span></div>
+        </article>
+        <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/grass-cs/AABkmLfsTWTB6b0L4jOCwgTldbLO5VgwDiATpVp27ZalTMvdZ5riMIcg25EVutiwm4SbjYlaQQQYJJh_tm_zWpww8b79a5PeGYv0Jqg5MLta71LNO4zRDdrRxYFqKgPXUT6kDQS6FmHkPdvcHkCb=w800" alt="At the salon reception" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Mani · Pedi · Nails</h3><p>Spa manicures, pedicures and nail art that finish the look, head to toe.</p><span class="card__price">from ₹699</span></div>
+        </article>
+                <article class="card" data-rise>
+          <img class="slot slot--card" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RX-1oQrzhDw_c_3IbX7i-JBLdauGELCTaLxuhgV0TTkhoSH-JTukwVrZeq0-iP67_q8NJ-iJBaeN0CDfRn5JrEt4tmlioD-GToksca-XWVqPQZOPxqfEryFhwyqSFiS83lYZHgsKJOVe7n=w800" alt="Salon treatment room interior" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="card__body"><h3>Waxing &amp; Threading</h3><p>Smooth, gentle waxing and precise threading — Rica and normal wax options for every skin type.</p><span class="card__price">from ₹399</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICE MENU ============ -->
+  <section class="section pricing" id="pricing">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--center" data-rise>TRANSPARENT PRICING</p>
+      <h2 class="h2 h2--center" data-rise>The <em>Price Menu</em></h2>
+      <div class="tabs" data-rise role="tablist" aria-label="Price menu category">
+        <button class="tabs__btn is-active" id="tabFemale" role="tab" aria-selected="true" aria-controls="panelFemale">For Her</button>
+        <button class="tabs__btn" id="tabMale" role="tab" aria-selected="false" aria-controls="panelMale">Bridal &amp; Packages</button>
+      </div>
+
+      <div class="panel is-active" id="panelFemale" role="tabpanel" aria-labelledby="tabFemale" data-rise>
+        <div class="price-row"><span>Haircut &amp; Finish</span><i></i><strong>₹599</strong></div>
+        <div class="price-row"><span>Hair Spa Ritual</span><i></i><strong>₹1,499</strong></div>
+        <div class="price-row"><span>Global Colour</span><i></i><strong>₹3,999</strong></div>
+        <div class="price-row"><span>Balayage / Highlights</span><i></i><strong>₹5,499</strong></div>
+        <div class="price-row"><span>Keratin Treatment</span><i></i><strong>₹6,999</strong></div>
+        <div class="price-row"><span>Signature Facial</span><i></i><strong>₹1,799</strong></div>
+        <div class="price-row"><span>Clean-Up</span><i></i><strong>₹699</strong></div>
+        <div class="price-row"><span>Party Makeup</span><i></i><strong>₹3,499</strong></div>
+      </div>
+
+      <div class="panel" id="panelMale" role="tabpanel" aria-labelledby="tabMale" hidden data-rise>
+        <div class="price-row"><span>Bridal Makeup</span><i></i><strong>₹11,999</strong></div>
+        <div class="price-row"><span>Pre-Bridal Package</span><i></i><strong>₹7,999</strong></div>
+        <div class="price-row"><span>Engagement Makeup</span><i></i><strong>₹4,999</strong></div>
+        <div class="price-row"><span>Saree Draping</span><i></i><strong>₹599</strong></div>
+        <div class="price-row"><span>Mehndi (per hand)</span><i></i><strong>₹351</strong></div>
+        <div class="price-row"><span>Hair Styling</span><i></i><strong>₹999</strong></div>
+      </div>
+      <p class="pricing__note" data-rise>Prices are indicative starting prices. Final quote after a free in-salon consultation.</p>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center" data-rise>INSIDE THE STUDIO</p>
+      <h2 class="h2 h2--center" data-rise>The <em>Gallery</em></h2>
+      <div class="gallery__grid">
+        <button class="slot slot--gal" data-slot="gallery-1" data-caption="The studio floor" aria-label="Open photo: the studio floor"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RX-1oQrzhDw_c_3IbX7i-JBLdauGELCTaLxuhgV0TTkhoSH-JTukwVrZeq0-iP67_q8NJ-iJBaeN0CDfRn5JrEt4tmlioD-GToksca-XWVqPQZOPxqfEryFhwyqSFiS83lYZHgsKJOVe7n=w800" alt="The studio floor" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        <button class="slot slot--gal" data-slot="gallery-2" data-caption="Bridal morning" aria-label="Open photo: bridal morning"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3EKdtKEV3y1z_aaFwCzFvZrMP-5wCr4IcI37I6aLHoesXJANs8hsddUU-Vnlr5CtUu9qY5q-BKF35GktBsT-oEzw8ItfQk5MAn5qrfb8VdDA06jvXFgBdATwnnmmw3axrqfnsaSERCZna=w800" alt="Bridal morning" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        <button class="slot slot--gal" data-slot="gallery-3" data-caption="Colour work" aria-label="Open photo: colour work"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QJOrYntG8bGaY2kbl_Z1On8njVMz1435AuvTVww15Mh09sixOnPNqRRhTZJDULQquHNiQxTMbB5eOqhuRqE1-EPeNMMp3XQTberCEbOh_NNt_vIOwGn1b5s3cs-lViFujZaXcaHt1WWLEj=w800" alt="Colour work" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        <button class="slot slot--gal" data-slot="gallery-4" data-caption="The wash lounge" aria-label="Open photo: the wash lounge"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RrgTbBctxhBP5_CXSbYCXKqc4cu0VckTI0-rAO7NgI52a6Zm1SJsEM8hj6avQsfTj9N5INQY_8mnDa_Rks0jw_HfkhvOfV3-dq3N9xEevKu_9wHTYodCf1hZGqkUb53I2v0Hgbz4kwQHoR=w800" alt="The wash lounge" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        <button class="slot slot--gal" data-slot="gallery-5" data-caption="Nail studio" aria-label="Open photo: nail studio"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q5p4Y9Sn_C25JRn52lG884AQxwiajN6HG9ggMScb9OGgBkjXSRzPJBvoQamscwZ3J5_aToSl4xViuqLkxr8zunwKevKXHlSYBsWJJa5TfyNhG6JOjfTbjAQMJNaOSwu_pWQ1AXvyliaixd=w800" alt="Nail studio" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+        <button class="slot slot--gal" data-slot="gallery-6" data-caption="Mehndi corner" aria-label="Open photo: mehndi corner"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLfsTWTB6b0L4jOCwgTldbLO5VgwDiATpVp27ZalTMvdZ5riMIcg25EVutiwm4SbjYlaQQQYJJh_tm_zWpww8b79a5PeGYv0Jqg5MLta71LNO4zRDdrRxYFqKgPXUT6kDQS6FmHkPdvcHkCb=w800" alt="Mehndi corner" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center" data-rise>KIND WORDS</p>
+      <h2 class="h2 h2--center" data-rise>Loved by <em>Our Clients</em></h2>
+      <div class="reviews__grid">
+                <figure class="review" data-rise>
+          <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Friendly staff, hygienic place, overall amazing experience.”</blockquote>
+          <figcaption>Hariom Kumar <span>· Google Review</span></figcaption>
+        </figure>
+        <figure class="review" data-rise>
+          <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Best service at decent prices.”</blockquote>
+          <figcaption>Chanchal Gaur <span>· Google Review</span></figcaption>
+        </figure>
+        <figure class="review" data-rise>
+          <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Outstanding parlour service in affordable price.”</blockquote>
+          <figcaption>Sireesha V <span>· Google Review</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING / CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="eyebrow" data-rise>VISIT US</p>
+        <h2 class="h2" data-rise>Book Your <em>Appointment</em></h2>
+        <p data-rise>Walk-ins are welcome, but weekends fill fast — call or WhatsApp ahead and we will keep a chair ready for you.</p>
+        <div class="contact__actions" data-rise>
+          <a class="btn btn--gold" href="tel:+919213970699">Call +91 92139 70699</a>
+          <a class="btn btn--dark" href="https://wa.me/919213970699?text=Hi%20Vandana%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">WhatsApp Booking</a>
+          <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Vandana+Beauty+Salon+Vasant+Vihar+New+Delhi" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+        <address class="contact__addr" data-rise>
+          Vandana Beauty Salon<br>
+          Vasant Enclave, Vasant Vihar,<br>
+          New Delhi 110057
+        </address>
+      </div>
+      <div class="hours" data-rise>
+        <h3 class="hours__title">Opening Hours</h3>
+        <!-- Keep these hours in sync with OPEN_HOUR / CLOSE_HOUR in script.js -->
+        <table class="hours__table">
+          <tr><td>Monday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Thursday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Friday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>10:30 AM – 8:00 PM</td></tr>
+          <tr><td>Sunday</td><td>10:30 AM – 8:00 PM</td></tr>
+        </table>
+        <p class="hours__note">Hours shown in IST. Holiday hours may vary — please call ahead.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Vandana Beauty Salon</div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Price Menu</a><a href="#gallery">Gallery</a><a href="#contact">Book Now</a>
+    </nav>
+    <p class="footer__credit">© <span id="footerYear">2026</span> Vandana Beauty Salon. All rights reserved. · Crafted with care.</p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close photo viewer">×</button>
+  <div class="lightbox__stage" id="lightboxStage">
+    <div class="slot slot--lightbox" id="lightboxSlot"><span class="slot__label" id="lightboxLabel">PHOTO</span></div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
